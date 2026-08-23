@@ -3,10 +3,10 @@ package maratona.projetos.contabancaria.dominio;
 public class Conta {
     private int numeroConta;
     private double saldo;
-    private String titular;
+    private Cliente titular;
     private String tipoConta;
 
-    public Conta(int numeroConta, double saldo, String titular, String tipoConta) {
+    public Conta(Cliente titular, int numeroConta, double saldo, String tipoConta) {
         this.numeroConta = numeroConta;
         this.saldo = saldo;
         this.titular = titular;
@@ -21,7 +21,7 @@ public class Conta {
         return saldo;
     }
 
-    public String getTitular() {
+    public Cliente getTitular() {
         return titular;
     }
 
@@ -59,7 +59,7 @@ public class Conta {
 
     public void exibirInformacoes() {
         System.out.println("Extrato da conta " + this.numeroConta + ":");
-        System.out.println("Titular: " + this.titular);
+        System.out.println("Titular: " + this.titular.getNome());
         System.out.println("Tipo de conta: " + this.tipoConta);
         System.out.println("Saldo atual: " + this.saldo);
         System.out.println("-----------------------------");
