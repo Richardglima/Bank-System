@@ -1,5 +1,6 @@
 package maratona.projetos.contabancaria.main;
 
+import maratona.projetos.contabancaria.dominio.Cliente;
 import maratona.projetos.contabancaria.dominio.Conta;
 import maratona.projetos.contabancaria.dominio.SistemaBancario;
 
@@ -8,43 +9,20 @@ public class Banco {
         System.out.println("Bem-vindo ao sistema bancário!");
 
         SistemaBancario sistemaBancario = new SistemaBancario();
+        Cliente cliente1 = new Cliente("João", "123.456.789-00", 30);
+        Cliente cliente2 = new Cliente("Matheus", "321.654.987-00", 35);
+        Cliente cliente3 = new Cliente("Ana", "123.788.332-08", 32);
+        sistemaBancario.cadastrarConta(1, 1000.0, cliente1, "Corrente");
+        sistemaBancario.cadastrarConta(2, 1500.0, cliente2, "Poupança");
+        sistemaBancario.cadastrarConta(3, 2000.0, cliente3, "Corrente");
 
-        sistemaBancario.cadastrarConta(107, 1000.0, "João Silva", "Corrente");
-        sistemaBancario.cadastrarConta(405, 500.0, "Maria Souza", "Poupança");
-        sistemaBancario.cadastrarConta(744, 2000.0, "Carlos Oliveira", "Corrente");
-        sistemaBancario.cadastrarConta(257, 1500.0, "Ana Santos", "Poupança");
-
-        Conta conta = sistemaBancario.encontrarConta(744);
-        conta.depositar(500.0);
-        conta.consultarSaldo();
-
-        conta.sacar(300.0);
-        conta.consultarSaldo();
-
-        conta.transferir(sistemaBancario.encontrarConta(405), 200.0);
-
-        sistemaBancario.encontrarConta(405).consultarSaldo();
+        sistemaBancario.encontrarConta(1);
+        sistemaBancario.encontrarConta(2);
+        sistemaBancario.encontrarConta(3);
 
 
 
-        sistemaBancario.encontrarConta(107).consultarSaldo();
-        conta.depositar(500.0);
-        conta.consultarSaldo();
 
-        conta.sacar(100.0);
-        conta.consultarSaldo();
-
-        conta.transferir(sistemaBancario.encontrarConta(257), 200.0);
-
-        sistemaBancario.encontrarConta(257).consultarSaldo();
-
-        sistemaBancario.encontrarConta(107).consultarSaldo();
-
-        conta.sacar(30000.0);
-
-        conta.transferir(sistemaBancario.encontrarConta(405), 20000.0);
-
-        sistemaBancario.encontrarConta(415).consultarSaldo();
 
 
 
